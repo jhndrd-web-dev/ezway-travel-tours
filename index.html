@@ -213,7 +213,7 @@ body.dark .hero:before{background:linear-gradient(180deg,#020a1dd9,#020a1d88 45%
   <a class="logo" href="#top"><img class="logo-img" src="logo.png" alt="EZWAY Travel & Tours logo"><span><b>EZWAY</b><small>TRAVEL &amp; TOURS</small></span></a>
   <div class="links"><a href="#services">Services</a><a href="#promos">Promos</a><a href="#why">Why Us</a><a href="#contact">Contact</a></div>
   <div style="display:flex;gap:12px;align-items:center">
-    <button id="themeBtn" title="Toggle dark / light mode" style="flex:0 0 46px;width:46px;min-width:46px;height:46px;aspect-ratio:1/1;border-radius:50%;border:1.5px solid #c9a45c;background:#ffffff10;color:#e8cf8f;font-size:1.15rem;cursor:pointer;transition:.3s;display:grid;place-items:center;padding:0">🌙</button>
+    <button id="themeBtn" title="Toggle dark / light mode" style="flex:0 0 46px;width:46px;min-width:46px;height:46px;aspect-ratio:1/1;border-radius:50%;border:1.5px solid #c9a45c;background:#ffffff10;color:#e8cf8f;font-size:1.15rem;cursor:pointer;transition:.3s;display:grid;place-items:center;padding:0;line-height:1"><span style="display:block;line-height:1;transform:translateY(1px)">🌙</span></button>
     <a class="btn btn-gold" href="#quote">Get a Quote</a>
   </div>
 </nav>
@@ -451,7 +451,7 @@ document.querySelectorAll('[data-count]').forEach(el=>{
 <script>
 /* theme toggle */
 const themeBtn=document.getElementById('themeBtn');
-function setTheme(dark){document.body.classList.toggle('dark',dark);themeBtn.textContent=dark?'☀️':'🌙';localStorage.setItem('ezway-theme',dark?'dark':'light');}
+function setTheme(dark){document.body.classList.toggle('dark',dark);themeBtn.innerHTML=`<span style="display:block;line-height:1;transform:translateY(1px)">${dark?'☀️':'🌙'}</span>`;localStorage.setItem('ezway-theme',dark?'dark':'light');}
 setTheme(localStorage.getItem('ezway-theme')!=='light');
 themeBtn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
 /* gold dust particles */
