@@ -44,7 +44,9 @@ nav.scrolled{background:#04142ef2;backdrop-filter:blur(14px);padding:12px 6vw;bo
 @media(max-width:820px){.links{display:none}}
 /* HERO */
 .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:140px 6vw 70px;overflow:hidden}
-.hero-bg{position:absolute;inset:-6%;background:url(https://skybright.online/assets/images/holidays/vn-golden-bridge.webp) center/cover;animation:kenburns 24s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:-6%;background:linear-gradient(#04142e88,#04142e88);animation:kenburns 24s ease-in-out infinite alternate}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease-in-out;will-change:opacity}
+.hero-slide.on{opacity:1}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,1%)}}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04142eb3,#04142e55 45%,var(--navy) 98%),linear-gradient(90deg,#04142ecc,transparent 70%);z-index:1}
 .hero-in{position:relative;z-index:2;max-width:780px}
@@ -347,18 +349,18 @@ SERVICES.forEach(([ic,name,sub,tab],i)=>{
 });
 
 const PROMOS=[
- ["North Vietnam 5D4N: Hanoi, Sapa & Ha Long Bay (Joined Tour)","4N / 5 Days","Hanoi · Sapa · Ha Long Bay",24764,2,1,"https://skybright.online/assets/images/holidays/vn-fansipan.webp"],
- ["North Vietnam 5D4N: Hanoi, Sapa & Ha Long Bay (Private Tour)","4N / 5 Days","Hanoi · Sapa · Ha Long Bay",22297,10,1,"https://skybright.online/assets/images/holidays/vn-halong-titop.webp"],
- ["Vietnam 8D7N: Hanoi, Ha Long, Da Nang, Hoi An & Ho Chi Minh City (Private Tour)","7N / 8 Days","Hanoi · Ninh Binh · Ha Long · Da Nang · Hoi An · Ho Chi Minh City",36287,10,1,"https://skybright.online/assets/images/holidays/vn-golden-bridge.webp"],
- ["Da Nang 5D4N: Hoi An, Ba Na Hills & Hue (Joined Tour)","4N / 5 Days","Da Nang · Hoi An · Ba Na Hills · Hue",19634,2,1,"https://skybright.online/assets/images/holidays/vn-golden-bridge.webp"],
- ["Ho Chi Minh City 5D4N: Cu Chi Tunnels & Mekong Delta (Joined Tour)","4N / 5 Days","Ho Chi Minh City · Cu Chi · Mekong Delta",16705,2,1,"https://skybright.online/assets/images/holidays/vn-mekong-sampan.webp"],
- ["Phu Quoc 5D4N: 4 Islands, Safari & VinWonders (Joined Tour)","4N / 5 Days","Phu Quoc",34799,2,1,"https://skybright.online/assets/images/holidays/vn-pq-vinwonders.webp"],
- ["Vietnam 8D7N: Hanoi, Ninh Binh, Ha Long Cruise, Da Nang & Hoi An (Joined Tour)","7N / 8 Days","Hanoi · Ninh Binh · Ha Long Bay · Da Nang · Hoi An · Ba Na Hills",37873,2,1,"https://skybright.online/assets/images/holidays/vn-trang-an.webp"],
- ["Vietnam 8D7N: Hanoi, Sapa, Ha Long Cruise, Da Nang & Hoi An (Joined Tour)","7N / 8 Days","Hanoi · Sapa · Ha Long Bay · Da Nang · Hoi An · Ba Na Hills",41827,2,1,"https://skybright.online/assets/images/holidays/vn-fansipan.webp"],
- ["Da Nang 5D Tours Only: Hoi An, Ba Na Hills & Hue (no hotel, 2-7 travellers)","4N / 5 Days","Da Nang · Hoi An · Ba Na Hills · Hue",13043,2,1,"https://skybright.online/assets/images/holidays/vn-golden-bridge.webp"],
- ["Da Nang 3D Tours Only: Hoi An & Ba Na Hills (no hotel, 4-7 travellers)","2N / 3 Days","Da Nang · Hoi An · Ba Na Hills",8398,4,1,"https://skybright.online/assets/images/holidays/vn-hoian.webp"],
- ["Da Nang 4D Tours Only: Hoi An, Ba Na Hills & Hue (no hotel, 4-7 travellers)","3N / 4 Days","Da Nang · Hoi An · Ba Na Hills · Hue",11548,4,1,"https://skybright.online/assets/images/holidays/vn-hue-citadel.webp"],
- ["China 4D3N: Zhangjiajie & Changsha (Private Tour)","3N / 4 Days","Changsha · Zhangjiajie",44560,2,1,"https://skybright.online/assets/images/holidays/cn-zhangjiajie.webp"],
+ ["North Vietnam 5D4N: Hanoi, Sapa & Ha Long Bay (Joined Tour)","4N / 5 Days","Hanoi · Sapa · Ha Long Bay",24764,2,1,"hero-hd/vn-fansipan.webp"],
+ ["North Vietnam 5D4N: Hanoi, Sapa & Ha Long Bay (Private Tour)","4N / 5 Days","Hanoi · Sapa · Ha Long Bay",22297,10,1,"hero-hd/vn-halong-titop.webp"],
+ ["Vietnam 8D7N: Hanoi, Ha Long, Da Nang, Hoi An & Ho Chi Minh City (Private Tour)","7N / 8 Days","Hanoi · Ninh Binh · Ha Long · Da Nang · Hoi An · Ho Chi Minh City",36287,10,1,"hero-hd/vn-golden-bridge.webp"],
+ ["Da Nang 5D4N: Hoi An, Ba Na Hills & Hue (Joined Tour)","4N / 5 Days","Da Nang · Hoi An · Ba Na Hills · Hue",19634,2,1,"hero-hd/vn-golden-bridge.webp"],
+ ["Ho Chi Minh City 5D4N: Cu Chi Tunnels & Mekong Delta (Joined Tour)","4N / 5 Days","Ho Chi Minh City · Cu Chi · Mekong Delta",16705,2,1,"hero-hd/vn-mekong-sampan.webp"],
+ ["Phu Quoc 5D4N: 4 Islands, Safari & VinWonders (Joined Tour)","4N / 5 Days","Phu Quoc",34799,2,1,"hero-hd/vn-pq-vinwonders.webp"],
+ ["Vietnam 8D7N: Hanoi, Ninh Binh, Ha Long Cruise, Da Nang & Hoi An (Joined Tour)","7N / 8 Days","Hanoi · Ninh Binh · Ha Long Bay · Da Nang · Hoi An · Ba Na Hills",37873,2,1,"hero-hd/vn-trang-an.webp"],
+ ["Vietnam 8D7N: Hanoi, Sapa, Ha Long Cruise, Da Nang & Hoi An (Joined Tour)","7N / 8 Days","Hanoi · Sapa · Ha Long Bay · Da Nang · Hoi An · Ba Na Hills",41827,2,1,"hero-hd/vn-fansipan.webp"],
+ ["Da Nang 5D Tours Only: Hoi An, Ba Na Hills & Hue (no hotel, 2-7 travellers)","4N / 5 Days","Da Nang · Hoi An · Ba Na Hills · Hue",13043,2,1,"hero-hd/vn-golden-bridge.webp"],
+ ["Da Nang 3D Tours Only: Hoi An & Ba Na Hills (no hotel, 4-7 travellers)","2N / 3 Days","Da Nang · Hoi An · Ba Na Hills",8398,4,1,"hero-hd/vn-hoian.webp"],
+ ["Da Nang 4D Tours Only: Hoi An, Ba Na Hills & Hue (no hotel, 4-7 travellers)","3N / 4 Days","Da Nang · Hoi An · Ba Na Hills · Hue",11548,4,1,"hero-hd/vn-hue-citadel.webp"],
+ ["China 4D3N: Zhangjiajie & Changsha (Private Tour)","3N / 4 Days","Changsha · Zhangjiajie",44560,2,1,"hero-hd/cn-zhangjiajie.webp"],
  ["Hong Kong Disneyland Park Ticket","1 Day","Hong Kong",1950,1,2,"https://skybright.online/assets/images/attractions/wm-1-1-e584b8.jpg"],
  ["Universal Studios Singapore Ticket","1 Day","Singapore",930,1,2,"https://skybright.online/assets/images/attractions/wm-2-1-af8002.jpg"],
  ["Gardens by the Bay Ticket","1 Day","Singapore",825,1,2,"https://skybright.online/assets/images/attractions/wm-3-1-da7469.jpg"],
@@ -446,6 +448,22 @@ rs();addEventListener('resize',rs);
 /* preloader */
 addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('done'),650));
 setTimeout(()=>document.getElementById('preloader').classList.add('done'),2600);
+/* HD hero slideshow — changes every 1 second */
+const HERO_IMGS=[
+ "hero-hd/vn-golden-bridge.webp",
+ "hero-hd/vn-fansipan.webp",
+ "hero-hd/vn-halong-titop.webp",
+ "hero-hd/vn-hoian.webp",
+ "hero-hd/vn-trang-an.webp",
+ "hero-hd/vn-mekong-sampan.webp",
+ "hero-hd/vn-hue-citadel.webp",
+ "hero-hd/vn-pq-vinwonders.webp",
+ "hero-hd/cn-zhangjiajie.webp"
+];
+const heroBox=document.querySelector('.hero-bg');let hi=0;
+HERO_IMGS.forEach(src=>{const im=new Image();im.src=src;const d=document.createElement('div');d.className='hero-slide';d.style.backgroundImage=`url("${src}")`;heroBox.appendChild(d);});
+const slides=heroBox.querySelectorAll('.hero-slide');slides[0].classList.add('on');
+setInterval(()=>{slides[hi].classList.remove('on');hi=(hi+1)%slides.length;slides[hi].classList.add('on');},1000);
 /* hero parallax */
 const heroBg=document.querySelector('.hero-bg');
 addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;heroBg.style.transform=`translate(${-x}px,${-y}px) scale(1.06)`;},{passive:true});
