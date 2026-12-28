@@ -6,6 +6,7 @@
 <title>EZWAY Travel & Tours — Skip the Hassle. Enjoy the Travel.</title>
 <meta name="description" content="Flights, hotels, tours, visas & holidays at agent rates. Accredited Skybright partner.">
 <link rel="icon" href="logo.png">
+<link rel="preload" as="image" href="hero-hd/vn-golden-bridge.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -172,6 +173,13 @@ section{position:relative}
 #preloader p{letter-spacing:.45em;font-size:.65rem;color:var(--gold2);text-transform:uppercase}
 @media(max-width:640px){#preloader img{height:88px}}
 @media(max-width:760px){.about-cards{grid-template-columns:1fr!important}}
+/* ===== PERFORMANCE (invisible optimizations, visuals unchanged) ===== */
+html{-webkit-text-size-adjust:100%;tap-highlight-color:transparent}
+section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
+.card,.tile,.why{contain:layout paint}
+img{content-visibility:auto}
+.hero-slide{backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.hero-bg{animation:none}}
 /* ===== DARK MODE (deepens light sections) ===== */
 body.dark{background:radial-gradient(900px 500px at 85% -5%,#c9a45c1f,transparent 60%),#020a1d}
 body.dark .promos{background:linear-gradient(#061a3d,#030d24);color:#eef2fb}
@@ -396,7 +404,7 @@ function render(){
     if(q&&!(p[0]+p[2]).toLowerCase().includes(q))return;
     shown++;
     const c=document.createElement('article');c.className='card reveal in';
-    c.innerHTML=`<div class="card-img"><img loading="lazy" src="${p[6]}" alt="${p[0]}">${PROMOS.indexOf(p)<3?'<span class="badge">★ Featured</span>':''}<span class="days">${p[1]}</span></div>
+    c.innerHTML=`<div class="card-img"><img loading="lazy" decoding="async" src="${p[6]}" alt="${p[0]}">${PROMOS.indexOf(p)<3?'<span class="badge">★ Featured</span>':''}<span class="days">${p[1]}</span></div>
     <div class="card-body"><h3>${p[0]}</h3><p class="route">📍 ${p[2]}</p>
     <div class="price-row"><div class="price"><small>From · per person</small><b>₱${p[3].toLocaleString()}</b><small style="text-transform:none;letter-spacing:0">min. ${p[4]} traveller${p[4]>1?'s':''}</small></div>
     <button class="ask">Ask now →</button></div></div>`;
@@ -450,7 +458,7 @@ themeBtn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
 const cv=document.getElementById('dust'),ctx=cv.getContext('2d');let W,H,parts=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;parts=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,o:Math.random()*.7+.2,ph:Math.random()*6.28}));}
 rs();addEventListener('resize',rs);
-(function loop(t){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/1600+p.ph)*.15;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}const tw=.55+.45*Math.sin(t/700+p.ph);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fillStyle=`rgba(232,207,143,${p.o*tw})`;ctx.shadowColor='#c9a45c';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;});requestAnimationFrame(loop);})(0);
+(function loop(t){if(document.hidden){requestAnimationFrame(loop);return;}ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/1600+p.ph)*.15;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}const tw=.55+.45*Math.sin(t/700+p.ph);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fillStyle=`rgba(232,207,143,${p.o*tw})`;ctx.shadowColor='#c9a45c';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;});requestAnimationFrame(loop);})(0);
 /* preloader */
 addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('done'),650));
 setTimeout(()=>document.getElementById('preloader').classList.add('done'),2600);
