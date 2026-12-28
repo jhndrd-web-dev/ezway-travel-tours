@@ -114,7 +114,7 @@ header.site:not(.scrolled) .btn:hover{background:#fff;color:var(--ink)}
 .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 9s var(--ease);will-change:opacity,transform}
 .hero-slide.on{opacity:1;transform:scale(1)}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,26,.88) 0%,rgba(7,13,26,.62) 46%,rgba(7,13,26,.18) 78%),linear-gradient(0deg,rgba(7,13,26,.75),transparent 42%,rgba(7,13,26,.45))}
-.hero-in{position:relative;z-index:2;width:100%;padding:170px 0 130px}
+.hero-in{position:relative;z-index:2;width:100%;padding:170px 32px 130px}
 .hero h1{font-size:clamp(2.9rem,6.4vw,5.4rem);line-height:1.04;color:#fff;max-width:760px;margin:26px 0 26px;letter-spacing:-.015em;font-weight:500}
 .hero h1 em{font-style:italic;color:#d8bc82;font-weight:400}
 .hero .sub{color:#d5ddef;max-width:520px;font-size:1.08rem;line-height:1.75}
@@ -248,6 +248,7 @@ body.dark header.site.scrolled{background:rgba(6,13,30,.96);box-shadow:0 1px 0 v
 body.dark header.site.scrolled .brand .nm b{color:#fff}
 body.dark header.site.scrolled nav.main a{color:#dbe3f2}
 body.dark .about{background:#080f22;border-color:var(--line-dark)}
+body.dark blockquote{color:#f2eee3!important}
 body.dark .svc-index,body.dark .svc-row,body.dark .principles,body.dark .principle{border-color:var(--line-dark)}
 body.dark .svc-row h3{color:#f2eee3}
 body.dark .svc-row:hover,body.dark .svc-row.active{background:#0b1730}
@@ -320,7 +321,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
       <a href="#contact">Contact</a>
     </nav>
     <div class="head-actions">
-      <button id="themeBtn" title="Toggle dark / light mode" aria-label="Toggle dark or light mode">🌙</button>
+      <button id="themeBtn" title="Toggle dark / light mode" aria-label="Toggle dark or light mode"></button>
       <a class="btn" href="#quote">Get a Quote</a>
     </div>
   </div>
@@ -333,7 +334,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
   <div class="wrap hero-in">
     <p class="eyebrow" style="color:#d8bc82">Accredited travel agency · Mandaluyong City</p>
     <h1>Travel, <em>arranged.</em></h1>
-    <p class="sub">Flights, hotels, tour packages and visa assistance — booked through an accredited agency at agent rates, with one person looking after your trip from first inquiry to homecoming.</p>
+    <p class="sub">Flights, hotels, tour packages and visa assistance — booked through an accredited agency at agent rates, with one person looking after your trip from first inquiry until you are back home.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#quote">Request a Quotation</a>
       <a class="btn btn-light" href="#promos">Browse Promos</a>
@@ -379,6 +380,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
       <h2>Your travel convenience,<br><em>our priority.</em></h2>
       <p>At EZWAY Travel &amp; Tours, we make booking your travels easier, simpler, and more convenient. We understand that your time is valuable, so we're here to take the hassle out of travel planning — from planning to booking, so you can enjoy more and worry less.</p>
       <p>Every booking is handled personally. You deal with one agent who knows your itinerary, confirms your tickets and vouchers in writing, and stays reachable before, during, and after your trip.</p>
+      <blockquote style="border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:26px 0;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--ink)">“Skip the hassle. Enjoy the travel.”</blockquote>
       <a class="link-arrow" href="#quote">Message us today — let us help book your next adventure</a>
     </div>
     <div class="principles reveal">
@@ -409,7 +411,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
     </div>
     <div id="featuredWrap"></div>
     <div class="promo-grid" id="promoGrid"></div>
-    <p id="noResult">No promos match your search. Try another destination, or <a href="#quote" style="color:var(--gold);font-weight:600">request a custom quotation</a>.</p>
+    <p id="noResult">No promos match your search. Try another destination, clear the search, or <a href="#quote" style="color:var(--gold);font-weight:600">request a custom quotation</a>. <button type="button" id="clearSearch" class="link-arrow" style="background:none;border:0;border-bottom:1px solid var(--gold);cursor:pointer;font-family:var(--sans);margin-left:8px">Clear search</button></p>
   </div>
 </section>
 
@@ -504,7 +506,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
   </div>
 </footer>
 
-<a class="float-call" href="tel:09624514326" aria-label="Call EZWAY Travel and Tours">☎</a>
+<a class="float-call" href="tel:09624514326" aria-label="Call EZWAY Travel and Tours"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -587,6 +589,7 @@ Object.entries(CATS).forEach(([k,v])=>{
 function render(){
   const q=document.getElementById('search').value.toLowerCase();let shown=0;grid.innerHTML='';
   PROMOS.forEach((p,idx)=>{
+    if(cat===0&&!q&&idx===0)return; /* shown in featured showcase */
     if(cat&&p[5]!==cat)return;
     if(q&&!(p[0]+' '+p[2]).toLowerCase().includes(q))return;
     shown++;
@@ -600,9 +603,11 @@ function render(){
     grid.appendChild(c);
   });
   document.getElementById('noResult').style.display=shown?'none':'block';
-  document.getElementById('countNote').textContent=shown+' of '+PROMOS.length+' offers';
+  document.getElementById('featuredWrap').style.display=(cat===0&&!q)?'block':'none';
+  document.getElementById('countNote').textContent=shown+(cat===0&&!q?1:0)+' of '+PROMOS.length+' offers';
 }
 document.getElementById('search').addEventListener('input',render);render();
+document.getElementById('clearSearch').onclick=()=>{document.getElementById('search').value='';render();document.getElementById('search').focus();};
 /* featured tour showcase (first featured promo) */
 (function(){
   const p=PROMOS[0],w=document.getElementById('featuredWrap');
@@ -641,7 +646,9 @@ document.getElementById('quoteForm').addEventListener('submit',e=>{
 
 /* ============ THEME (dark by default) ============ */
 const themeBtn=document.getElementById('themeBtn');
-function paintThemeBtn(){themeBtn.innerHTML=`<span>${document.body.classList.contains('dark')?'☀️':'🌙'}</span>`;}
+const SVG_SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const SVG_MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+function paintThemeBtn(){themeBtn.innerHTML=document.body.classList.contains('dark')?SVG_SUN:SVG_MOON;}
 function setTheme(dark){document.body.classList.toggle('dark',dark);paintThemeBtn();try{localStorage.setItem('ezway-theme',dark?'dark':'light');}catch(_){}}
 setTheme(localStorage.getItem('ezway-theme')!=='light');
 themeBtn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
