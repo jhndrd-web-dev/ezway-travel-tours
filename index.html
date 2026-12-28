@@ -25,7 +25,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--gold);color:#fff}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a4d77;border-radius:99px}
 img{max-width:100%;display:block}
@@ -84,9 +84,9 @@ section{scroll-margin-top:84px}
 
 /* ============ HEADER ============ */
 header.site{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s}
-header.site .bar{display:flex;align-items:center;gap:36px;padding:20px 0;transition:padding .4s}
+header.site .bar{display:flex;align-items:center;gap:36px;padding-top:20px;padding-bottom:20px;transition:padding .4s}
 header.site.scrolled{background:rgba(247,244,237,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-header.site.scrolled .bar{padding:12px 0}
+header.site.scrolled .bar{padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img.logo{height:52px;width:auto;background:#fff;border:1px solid var(--line-dark);border-radius:4px;padding:3px 6px;transition:height .4s}
 header.site.scrolled .brand img.logo{height:44px}
@@ -137,14 +137,18 @@ header.site:not(.scrolled) .btn:hover{background:#fff;color:var(--ink)}
 
 /* ============ SERVICES (editorial index) ============ */
 .svc-index{border-top:1px solid var(--line)}
-.svc-row{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s}
-.svc-row:hover{background:#fff;padding-left:22px}
+.svc-row{display:grid;grid-template-columns:56px 52px 1fr auto;gap:22px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s}
+.svc-row:hover{background:#fff;padding-left:20px}
 .svc-row .idx{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.05rem}
+.svc-ic{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:.3s}
+.svc-row:hover .svc-ic,.svc-row.active .svc-ic{border-color:var(--gold);background:rgba(169,135,74,.08)}
+.svc-ic svg{width:20px;height:20px}
 .svc-row h3{font-size:1.45rem;font-family:var(--serif);font-weight:500}
 .svc-row p{color:var(--muted);font-size:.9rem;margin-top:2px}
 .svc-row .go{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateX(-8px);transition:.35s var(--ease)}
 .svc-row:hover .go,.svc-row.active .go{opacity:1;transform:none}
 .svc-row.active{background:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+body.dark .svc-ic{border-color:var(--line-dark)}
 
 /* ============ ABOUT ============ */
 .about{background:#fff;border-block:1px solid var(--line)}
@@ -185,7 +189,12 @@ header.site:not(.scrolled) .btn:hover{background:#fff;color:var(--ink)}
 .price .per{display:block;font-size:.74rem;color:var(--muted);letter-spacing:0;text-transform:none;margin-top:2px}
 .ask{border:0;background:none;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);cursor:pointer;border-bottom:1px solid var(--gold);padding-bottom:3px;transition:color .3s}
 .ask:hover{color:var(--ink)}
-#noResult{display:none;text-align:center;color:var(--muted);padding:56px 0}
+#noResult{display:none;text-align:center;color:var(--muted);padding:64px 30px;border:1px solid var(--line);background:#fff;margin-top:38px}
+body.dark #noResult{background:#0a1428;border-color:var(--line-dark)}
+body.dark #noResult h3{color:#f2eee3}
+.btn.loading{opacity:.65;pointer-events:none}
+.btn.loading:before{content:"";width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============ CERTIFICATE ============ */
 .cert{background:var(--ink);color:#d5ddef}
@@ -200,10 +209,14 @@ header.site:not(.scrolled) .btn:hover{background:#fff;color:var(--ink)}
 /* ============ QUOTE / CONTACT ============ */
 .quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
 .contact-list{margin-top:36px;border-top:1px solid var(--line)}
-.contact-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);transition:padding .3s}
-.contact-list a:hover{padding-left:14px}
-.contact-list small{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.contact-list b{font-family:var(--serif);font-weight:500;font-size:1.25rem;text-align:right}
+.contact-list a{display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.contact-list a:hover{padding-left:10px;background:rgba(169,135,74,.04)}
+.c-ic{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.c-ic svg{width:18px;height:18px}
+.contact-list small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.contact-list b{font-family:var(--serif);font-weight:500;font-size:1.25rem}
+.c-act{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+body.dark .c-ic{border-color:var(--line-dark)}
 form{background:#fff;border:1px solid var(--line);padding:44px;box-shadow:0 30px 60px rgba(11,21,38,.08)}
 form h3{font-size:1.6rem;margin-bottom:6px}
 form .fp{color:var(--muted);font-size:.9rem;margin-bottom:24px}
@@ -288,15 +301,32 @@ body.dark .btn-gold:hover{background:#8f6f38}
   section{padding:72px 0}
   .promo-grid{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
-  form{padding:30px 22px}
-  .svc-row{grid-template-columns:44px 1fr}
+  form{padding:28px 20px}
+  .svc-row{grid-template-columns:44px 1fr;gap:14px;padding:20px 4px}
+  .svc-row .idx{display:none}
   .svc-row .go{display:none}
-  .hero-in{padding:140px 20px 110px}
+  .svc-row h3{font-size:1.25rem}
+  .contact-list a{grid-template-columns:42px 1fr;gap:12px}
+  .c-act{display:none}
+  .hero-in{padding:140px 20px 110px !important}
   .scroll-cue{display:none}
-  .head-actions{gap:9px;margin-left:auto}
-  .head-actions .btn{padding:10px 14px;font-size:.7rem;white-space:nowrap}
+  .head-actions{gap:8px;margin-left:auto}
+  .head-actions .btn{padding:10px 12px;font-size:.66rem;white-space:nowrap;letter-spacing:.1em}
   nav.main{display:none}
-  .brand img.logo{height:44px}
+  .brand .nm{display:none}
+  .brand img.logo{height:46px}
+  .trust .sep{display:none}
+  .trust .wrap{gap:8px 18px}
+  .filters{width:100%}
+  .chip{flex:1;text-align:center;padding:12px 10px;font-size:.7rem}
+  .tabs{width:100%}
+  .tab{flex:1;text-align:center;padding:10px 8px;font-size:.68rem}
+  .featured .f-body{padding:26px 22px}
+  .sec-head{margin-bottom:38px}
+}
+@media(max-width:400px){
+  .head-actions .btn{padding:10px 10px;font-size:.62rem}
+  .chip{font-size:.64rem;padding:11px 6px}
 }
 </style>
 </head>
@@ -376,9 +406,13 @@ body.dark .btn-gold:hover{background:#8f6f38}
   <div class="wrap about-grid">
     <div class="reveal">
       <p class="eyebrow"><span class="sec-num">02</span> About EZWAY</p>
-      <h2>Your travel convenience,<br><em>our priority.</em></h2>
-      <p>At EZWAY Travel &amp; Tours, we make booking your travels easier, simpler, and more convenient. We understand that your time is valuable, so we're here to take the hassle out of travel planning — from planning to booking, so you can enjoy more and worry less.</p>
+      <h2>Your trip deserves<br><em>personal attention.</em></h2>
+      <p>At EZWAY Travel &amp; Tours, we believe good travel planning starts with someone who actually listens. From finding the right flights and accommodations to arranging tours and travel requirements, we personally assist our clients throughout the booking process. No unnecessary complications — just reliable assistance and clear arrangements, every step of the way.</p>
       <p>Every booking is handled personally. You deal with one agent who knows your itinerary, confirms your tickets and vouchers in writing, and stays reachable before, during, and after your trip.</p>
+      <figure style="margin-top:30px">
+        <img src="hero-hd/vn-hoian.webp" alt="Lanterns over a street in Hoi An old town, Vietnam" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)">
+        <figcaption style="font-size:.8rem;color:var(--muted);margin-top:10px;font-style:italic;font-family:var(--serif)">Hoi An old town — one of the destinations our travelers ask about most.</figcaption>
+      </figure>
       <blockquote style="border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:26px 0;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--ink)">“Skip the hassle. Enjoy the travel.”</blockquote>
       <a class="link-arrow" href="#quote">Message us today — let us help book your next adventure</a>
     </div>
@@ -410,7 +444,15 @@ body.dark .btn-gold:hover{background:#8f6f38}
     </div>
     <div id="featuredWrap"></div>
     <div class="promo-grid" id="promoGrid"></div>
-    <p id="noResult">No promos match your search. Try another destination, clear the search, or <a href="#quote" style="color:var(--gold);font-weight:600">request a custom quotation</a>. <button type="button" id="clearSearch" class="link-arrow" style="background:none;border:0;border-bottom:1px solid var(--gold);cursor:pointer;font-family:var(--sans);margin-left:8px">Clear search</button></p>
+    <div id="noResult">
+      <p class="eyebrow" style="justify-content:center">No matches</p>
+      <h3 style="font-size:1.6rem;margin:14px 0 10px">Nothing here — <em style="color:var(--gold)">yet.</em></h3>
+      <p style="max-width:480px;margin:0 auto 26px">No current promos match that search. Tell us where you'd like to go instead, and we'll check live rates for your dates.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-gold" href="#quote">Request a Quotation</a>
+        <button type="button" id="clearSearch" class="btn">Clear Search</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -436,9 +478,9 @@ body.dark .btn-gold:hover{background:#8f6f38}
       <h2 style="font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;margin:18px 0 18px">Let's make your<br><em style="font-style:italic;color:var(--gold);font-weight:400">next trip happen.</em></h2>
       <p class="lead">Your next destination is just a booking away. Send an inquiry and we will reply with options and the best available rate — no obligation. Prefer to talk? Reach Nieva, your travel agent:</p>
       <div class="contact-list">
-        <a href="tel:09624514326"><small>Call or text</small><b>0962 451 4326</b></a>
-        <a href="mailto:ezway.onlinebooking@gmail.com"><small>Email</small><b style="font-size:1.05rem">ezway.onlinebooking@gmail.com</b></a>
-        <a href="https://www.google.com/maps/search/F.+Ortigas,+San+Jose+Sitio+IV,+Mandaluyong+City,+Philippines" target="_blank" rel="noopener"><small>Office</small><b style="font-size:1rem">F. Ortigas, San Jose Sitio IV, Mandaluyong City</b></a>
+        <a href="tel:09624514326"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.2 12.81 19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Call or text</small><b>0962 451 4326</b></span><span class="c-act">Call</span></a>
+        <a href="mailto:ezway.onlinebooking@gmail.com"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b style="font-size:1.05rem;word-break:break-word">ezway.onlinebooking@gmail.com</b></span><span class="c-act">Write</span></a>
+        <a href="https://www.google.com/maps/search/F.+Ortigas,+San+Jose+Sitio+IV,+Mandaluyong+City,+Philippines" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Office</small><b style="font-size:1rem">F. Ortigas, San Jose Sitio IV, Mandaluyong City</b></span><span class="c-act">Map</span></a>
       </div>
     </div>
     <form id="quoteForm" class="reveal" novalidate>
@@ -466,10 +508,11 @@ body.dark .btn-gold:hover{background:#8f6f38}
         <div><label for="f-budget">Budget per person</label>
           <select id="f-budget"><option>Flexible — best rate</option><option>Under ₱10,000</option><option>₱10,000 – ₱20,000</option><option>₱20,000 – ₱40,000</option><option>₱40,000+</option></select></div>
       </div>
-      <label for="f-notes">Anything else?</label>
+      <label for="f-notes">Anything else? <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label>
       <textarea id="f-notes" rows="3" placeholder="Preferred hotel, flights, special requests…"></textarea>
-      <button class="btn btn-gold" type="submit">Send My Request</button>
-      <div class="success" id="success" role="status"></div>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Required field. Your details are used only to prepare your quotation.</p>
+      <button class="btn btn-gold" id="submitBtn" type="submit">Send My Request</button>
+      <div class="success" id="success" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -567,11 +610,25 @@ function restartHero(){clearInterval(heroTimer);if(!reduced)heroTimer=setInterva
 restartHero();
 
 /* ============ SERVICES INDEX ============ */
+const SVC_ICONS={
+ "Flights":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0 0-3 2.1 2.1 0 0 0-3 0L13 8 4.8 6.2 3 8l7 3-3 3H4l-1 1 4 2 2 4 1-1v-3l3-3 3 7z"/></svg>',
+ "Hotels":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01M12 10h.01"/></svg>',
+ "Holiday packages":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>',
+ "Tours & tickets":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2h20v-2a3 3 0 0 1 0-6V7H2z"/><path d="M9 7v10"/></svg>',
+ "Visa assistance":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h2M15 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 17l-1.5-1.5"/></svg>',
+ "Transfers":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="8.5" cy="17" r="1.5"/><circle cx="15.5" cy="17" r="1.5"/><path d="M5 12h14"/></svg>',
+ "Ferries":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M4 16l2-8h12l2 8"/><path d="M12 4v4"/></svg>',
+ "Bus & van":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M2 12h20"/><path d="M6 18H4a2 2 0 0 1-2-2V8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2h-2"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>',
+ "Travel eSIM":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6v5H9z"/></svg>',
+ "Travel insurance":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5.5-3.8 8.7-8 10-4.2-1.3-8-4.5-8-10V6z"/><path d="m9 12 2 2 4-5"/></svg>',
+ "Retirement plans":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+ "Group & company trips":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+};
 const svcIndex=document.getElementById('svcIndex');
 SERVICES.forEach(([name,sub,tab],i)=>{
   const r=document.createElement('div');r.className='svc-row reveal';r.style.transitionDelay=(i%3*70)+'ms';
   r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label','Inquire about '+name);
-  r.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><div><h3>${name}</h3><p>${sub}</p></div><span class="go">Inquire →</span>`;
+  r.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><span class="svc-ic">${SVC_ICONS[name]||''}</span><div><h3>${name}</h3><p>${sub}</p></div><span class="go">Inquire →</span>`;
   const go=()=>{document.querySelectorAll('.svc-row').forEach(x=>x.classList.remove('active'));r.classList.add('active');selectTab(tab);document.getElementById('quote').scrollIntoView({behavior:reduced?'auto':'smooth'});toast(name+' selected — tell us your dates below.');};
   r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
   svcIndex.appendChild(r);
@@ -638,9 +695,14 @@ document.getElementById('quoteForm').addEventListener('submit',e=>{
   nameEl.removeAttribute('aria-invalid');err.style.display='none';
   const dest=document.getElementById('f-dest').value.trim()||'your trip';
   const type=document.querySelector('.tab.on').dataset.tab;
-  const s=document.getElementById('success');s.style.display='block';
-  s.innerHTML=`Thank you, <b>${name.split(' ')[0]}</b>. Your <b>${type}</b> inquiry for “${dest}” has been noted. Nieva will get back to you shortly with options and the best available rate. For urgent requests, call <a href="tel:09624514326" style="font-weight:700;text-decoration:underline">0962 451 4326</a>.`;
-  s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  const btn=document.getElementById('submitBtn');
+  btn.classList.add('loading');btn.disabled=true;btn.textContent='Sending…';
+  setTimeout(()=>{
+    btn.classList.remove('loading');btn.disabled=false;btn.textContent='Send My Request';
+    const s=document.getElementById('success');s.style.display='block';
+    s.innerHTML=`Thank you, <b>${name.split(' ')[0]}</b>. Your <b>${type}</b> inquiry for “${dest}” has been noted. Nieva will get back to you shortly with options and the best available rate. For urgent requests, call <a href="tel:09624514326" style="font-weight:700;text-decoration:underline">0962 451 4326</a>.`;
+    s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  },700);
 });
 
 /* ============ THEME (dark by default) ============ */
