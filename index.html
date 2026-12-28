@@ -45,8 +45,13 @@ nav.scrolled{background:#04142ef2;backdrop-filter:blur(14px);padding:12px 6vw;bo
 /* HERO */
 .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:140px 6vw 70px;overflow:hidden}
 .hero-bg{position:absolute;inset:-6%;background:linear-gradient(#04142e88,#04142e88);animation:kenburns 24s ease-in-out infinite alternate}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease-in-out;will-change:opacity}
-.hero-slide.on{opacity:1}
+.hero-slide{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);filter:saturate(1.05) brightness(.92);transition:opacity 1.6s ease-in-out,transform 8s cubic-bezier(.16,.84,.3,1),filter 1.6s ease-in-out;will-change:opacity,transform}
+.hero-slide.on{opacity:1;transform:scale(1.02);filter:saturate(1.12) brightness(1)}
+#heroDots{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;z-index:3;display:flex;gap:10px}
+#heroDots span{width:26px;height:3px;border-radius:99px;background:#ffffff38;transition:.6s;cursor:pointer}
+#heroDots span.on{background:linear-gradient(90deg,#e8cf8f,#c9a45c);box-shadow:0 0 12px #c9a45caa;width:44px}
+.hero:before{z-index:2}
+.hero-in,.scroll-hint{pointer-events:none}.hero-in a{pointer-events:auto}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,1%)}}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04142eb3,#04142e55 45%,var(--navy) 98%),linear-gradient(90deg,#04142ecc,transparent 70%);z-index:1}
 .hero-in{position:relative;z-index:2;max-width:780px}
@@ -218,6 +223,7 @@ body.dark .hero:before{background:linear-gradient(180deg,#020a1dd9,#020a1d88 45%
       <div><b data-count="24">0</b><span>7 help, whenever</span></div>
     </div>
   </div>
+  <div id="heroDots"></div>
   <div class="scroll-hint">SCROLL ↓</div>
 </header>
 
@@ -463,7 +469,12 @@ const HERO_IMGS=[
 const heroBox=document.querySelector('.hero-bg');let hi=0;
 HERO_IMGS.forEach(src=>{const im=new Image();im.src=src;const d=document.createElement('div');d.className='hero-slide';d.style.backgroundImage=`url("${src}")`;heroBox.appendChild(d);});
 const slides=heroBox.querySelectorAll('.hero-slide');slides[0].classList.add('on');
-setInterval(()=>{slides[hi].classList.remove('on');hi=(hi+1)%slides.length;slides[hi].classList.add('on');},1000);
+const dotsBox=document.getElementById('heroDots');let heroTimer;
+slides.forEach((_,i)=>{const d=document.createElement('span');if(i===0)d.className='on';d.onclick=()=>{showSlide(i);restartHero();};dotsBox.appendChild(d);});
+const dots=dotsBox.querySelectorAll('span');
+function showSlide(n){slides[hi].classList.remove('on');dots[hi].classList.remove('on');hi=n;slides[hi].classList.add('on');dots[hi].classList.add('on');}
+function restartHero(){clearInterval(heroTimer);heroTimer=setInterval(()=>showSlide((hi+1)%slides.length),5000);}
+restartHero();
 /* hero parallax */
 const heroBg=document.querySelector('.hero-bg');
 addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*12;heroBg.style.transform=`translate(${-x}px,${-y}px) scale(1.06)`;},{passive:true});
