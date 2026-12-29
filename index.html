@@ -359,12 +359,19 @@ body.dark .success b{color:#e4f5e9}
   .svc-row{grid-template-columns:30px 44px 1fr auto;gap:18px}
 }
 section[tabindex="-1"]:focus,div[tabindex="-1"]:focus{outline:none}
+/* logo in site colours, no white box */
+.brand img.logo,#preloader img,footer img.logo{background:none;border:0;border-radius:0;padding:0}
+.brand img.logo{height:58px}
+header.site.scrolled .brand img.logo{height:48px}
+body:not(.dark) header.site.scrolled .brand img.logo{content:url(logo-navy.png)}
+#preloader img{height:120px}
+footer img.logo{height:96px}
 </style>
 </head>
 <body class="dark">
 
 <div id="preloader" aria-hidden="true">
-  <img src="logo.png" alt="EZWAY Travel &amp; Tours">
+  <img src="logo-cream.png" alt="EZWAY Travel &amp; Tours">
   <div class="bar"><i></i></div>
   <p>EZWAY · Travel &amp; Tours</p>
 </div>
@@ -372,7 +379,7 @@ section[tabindex="-1"]:focus,div[tabindex="-1"]:focus{outline:none}
 <header class="site" id="siteHeader">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="EZWAY Travel and Tours — home">
-      <img class="logo" src="logo.png" alt="EZWAY Travel &amp; Tours logo">
+      <img class="logo" src="logo-cream.png" alt="EZWAY Travel &amp; Tours logo">
       <span class="nm"><b>EZWAY</b><small>Travel &amp; Tours</small></span>
     </a>
     <nav class="main" aria-label="Main navigation">
@@ -563,7 +570,7 @@ section[tabindex="-1"]:focus,div[tabindex="-1"]:focus{outline:none}
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <img class="logo" src="logo.png" alt="EZWAY Travel &amp; Tours logo">
+        <img class="logo" src="logo-cream.png" alt="EZWAY Travel &amp; Tours logo">
         <p>Accredited Travel Sub-Agent of Skybright Travel and Tours Services. Flights, hotels, tours, tickets and visa assistance — arranged personally, confirmed in writing.</p>
       </div>
       <div class="foot-col">
