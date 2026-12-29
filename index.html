@@ -367,6 +367,14 @@ body:not(.dark) header.site.scrolled .brand img.logo{content:url(logo-navy.png)}
 #preloader img{height:120px}
 footer img.logo{height:96px}
 .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.4;color:#d8bc82;margin-bottom:-6px}
+.success .yes{width:100%;justify-content:center;margin-top:14px;color:#fff}
+#sentBox,#askBox{margin:auto;width:min(420px,calc(100% - 40px));max-height:85vh;overflow:auto;padding:28px;border:1px solid var(--gold);border-radius:4px;background:#fff;color:var(--text)}
+#sentBox::backdrop,#askBox::backdrop{background:rgba(7,13,26,.72)}
+#sentBox pre,#askBox pre{font:inherit;font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere;border-block:1px solid var(--line);padding:14px 0;margin:16px 0 0}
+#sentBox form,#askBox form{background:none;border:0;padding:0;box-shadow:none}
+body.dark #sentBox,body.dark #askBox{background:#0a1428;color:#dbe3f2}
+#askBox form{display:grid;gap:10px;margin:0}
+#askBox .btn,#sentBox .btn{width:100%;justify-content:center;margin-top:8px}
 </style>
 </head>
 <body class="dark">
@@ -462,7 +470,7 @@ footer img.logo{height:96px}
     </div>
     <form id="quoteForm" class="reveal" novalidate>
       <h3>Request a quotation</h3>
-      <p class="fp">Fill in your trip details, then send them to us by email or text.</p>
+      <p class="fp">Fill in your trip details and we will get back to you.</p>
       <div class="tabs" id="formTabs" role="group" aria-label="Inquiry type"></div>
       <div class="row2">
         <div>
@@ -491,15 +499,19 @@ footer img.logo{height:96px}
       </div>
       <label for="f-notes">Anything else? <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label>
       <textarea id="f-notes" rows="3" placeholder="Preferred hotel, flights, special requests…"></textarea>
-      <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Your name and one way to reach you are required. Nothing is sent until you send the message from your own email or text app.</p>
-      <button class="btn btn-gold" id="submitBtn" type="submit">Prepare My Request</button>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Your name and one way to reach you are required. Your details are used only to prepare your quotation.</p>
+      <button class="btn btn-gold" id="submitBtn" type="submit">Send My Request</button>
       <div class="success" id="success" role="status" aria-live="polite" hidden>
-        <b>Your request is ready, but not sent yet.</b>
-        <p>Choose how to send it:</p>
-        <div class="send-row">
-          <a id="sendMail">Email</a><a id="sendSms">Text message</a><button type="button" id="copyMsg">Copy message</button>
+        <div id="sentOk" hidden><b>Thank you. Your request has been sent.</b><p>We will contact you using the details you gave.</p></div>
+        <div id="sentFail" hidden>
+          <b>We couldn’t confirm that your request was sent.</b>
+          <p id="sentWhy" style="font-size:.78rem;opacity:.8"></p>
+          <p>Please try “Send My Request” again, or send it to us directly:</p>
+          <div class="send-row">
+            <a id="sendMail">Email</a><a id="sendSms">Text message</a><button type="button" id="copyMsg">Copy message</button>
+          </div>
+          <textarea id="msgText" rows="7" readonly aria-label="Your prepared request"></textarea>
         </div>
-        <textarea id="msgText" rows="7" readonly aria-label="Your prepared request"></textarea>
       </div>
     </form>
   </div>
@@ -536,6 +548,18 @@ footer img.logo{height:96px}
 
 <a class="float-call" href="tel:+639624514326" aria-label="Call EZWAY Travel and Tours"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="askBox" aria-labelledby="askTitle">
+  <h3 id="askTitle">Send this request?</h3>
+  <p>Please check your details.</p>
+  <pre id="askSummary"></pre>
+  <form method="dialog"><button class="btn btn-gold" value="yes">Yes, Continue</button><button class="btn" value="no">Edit details</button></form>
+</dialog>
+<dialog id="sentBox" aria-labelledby="sentTitle">
+  <h3 id="sentTitle">Request sent</h3>
+  <p>Thank you. We will contact you using the details you gave.</p>
+  <pre id="sentSummary"></pre>
+  <form method="dialog"><button class="btn btn-gold">Done</button></form>
+</dialog>
 
 <script>
 /* ============ DATA (source: skybright.online/ezway-travel-tours) ============ */
@@ -612,8 +636,12 @@ function flag(id,bad){$('f-'+id).setAttribute('aria-invalid',bad);$('e-'+id).sty
 const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());$('f-date').min=today.toISOString().slice(0,10);
 form.addEventListener('input',e=>{if(e.target.id!=='msgText')hideReady();});
 tabsEl.addEventListener('click',hideReady);
-form.addEventListener('submit',e=>{
-  e.preventDefault();hideReady();
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxr7TZ5b084OMuZoQjRO0Kc3fHNuw5TjrWGIeSUWOXwHVyEfa02dcAa4Lcso7kSjFg/exec';
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let reqId=newId(),sending=false;
+function showResult(ok){$('sentOk').hidden=!ok;$('sentFail').hidden=ok;ready.hidden=false;ready.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(sending)return;hideReady();
   const v=id=>$('f-'+id).value.trim();
   const name=v('name'),phone=v('phone'),email=v('email');
   const badName=!name,badEmail=!!email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),noContact=!phone&&!email;
@@ -628,7 +656,25 @@ form.addEventListener('submit',e=>{
   $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?subject='+encodeURIComponent('Quotation request: '+type+' - '+name)+'&body='+encodeURIComponent(msg);
   $('sendSms').href='sms:+639624514326?body='+encodeURIComponent(msg);
   $('copyMsg').textContent='Copy message';
-  ready.hidden=false;ready.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  const box=$('askBox');$('askSummary').textContent=msg;box.returnValue='';box.showModal();
+  await new Promise(done=>box.addEventListener('close',done,{once:true}));
+  if(box.returnValue!=='yes')return;
+  const data=new URLSearchParams({id:reqId,type,service,name,phone,email,dest:v('dest'),date:v('date'),pax:v('pax'),budget:v('budget'),notes:v('notes')});
+  const btn=$('submitBtn');
+  sending=true;btn.disabled=true;btn.classList.add('loading');btn.textContent='Sending…';
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
+  let ok=false,why='';
+  try{
+    const res=await fetch(SHEET_URL,{method:'POST',body:data,redirect:'follow',signal:stop.signal});
+    const text=await res.text();
+    try{const r=JSON.parse(text);ok=r.ok===true;if(!ok)why='Sheet script error: '+(r.error||'request refused');}
+    catch(_){why=text.includes('doPost')?'The script has no doPost. Deploy a new version.':'The script sent an unexpected reply (status '+res.status+'). Check the deployment.';}
+  }catch(err){why=err.name==='AbortError'?'The script took too long to reply.':'The browser could not reach the script. Set "Who has access" to "Anyone".';}
+  if(why){console.error(why);$('sentWhy').textContent='Details: '+why;}
+  clearTimeout(timer);sending=false;btn.disabled=false;btn.classList.remove('loading');btn.textContent='Send My Request';
+  if(ok){form.reset();service='';selectTab('Holiday');reqId=newId();}
+  showResult(ok);
+  if(ok){$('sentSummary').textContent=msg+'\nReference: '+data.get('id').toUpperCase();$('sentBox').showModal();}
 });
 $('copyMsg').onclick=()=>navigator.clipboard.writeText($('msgText').value).then(()=>$('copyMsg').textContent='Copied',()=>{$('msgText').select();$('copyMsg').textContent='Select and copy below';});
 
