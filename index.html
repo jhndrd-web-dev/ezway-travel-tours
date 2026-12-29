@@ -223,10 +223,6 @@ body.dark .c-ic{border-color:var(--line-dark)}
 form{background:#fff;border:1px solid var(--line);padding:44px;box-shadow:0 30px 60px rgba(11,21,38,.08)}
 form h3{font-size:1.6rem;margin-bottom:6px}
 form .fp{color:var(--muted);font-size:.9rem;margin-bottom:24px}
-.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);width:fit-content;margin-bottom:6px}
-.tab{padding:11px 20px;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#fff;border:0;border-right:1px solid var(--line);cursor:pointer;color:var(--muted);transition:.3s;font-family:var(--sans)}
-.tab:last-child{border-right:0}
-.tab.on{background:var(--ink);color:#fff}
 label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:2px;font:inherit;font-size:.95rem;outline:none;background:#fdfcf9;transition:border-color .3s,box-shadow .3s;color:var(--text)}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,135,74,.16)}
@@ -283,9 +279,6 @@ body.dark form h3{color:#f2eee3}
 body.dark form .fp{color:var(--muted-d)}
 body.dark label{color:var(--muted-d)}
 body.dark input,body.dark select,body.dark textarea{background:#0d1a33;border-color:var(--line-dark);color:#eef2fb}
-body.dark .tabs{border-color:var(--line-dark)}
-body.dark .tab{background:#0d1a33;color:var(--muted-d);border-color:var(--line-dark)}
-body.dark .tab.on{background:var(--gold);color:#fff}
 body.dark .success{background:#12281a;border-color:#2f5a3d;color:#b5dfc2}
 body.dark .count-note,body.dark #noResult{color:var(--muted-d)}
 body.dark .btn{border-color:#5a6d94;color:#eef2fb}
@@ -322,8 +315,6 @@ body.dark .btn-gold:hover{background:#8f6f38}
   .trust .wrap{gap:8px 18px}
   .filters{width:100%}
   .chip{flex:1;text-align:center;padding:12px 10px;font-size:.7rem}
-  .tabs{width:100%}
-  .tab{flex:1;text-align:center;padding:10px 8px;font-size:.68rem}
   .featured .f-body{padding:26px 22px}
   .sec-head{margin-bottom:38px}
 }
@@ -375,6 +366,16 @@ footer img.logo{height:96px}
 body.dark #sentBox,body.dark #askBox{background:#0a1428;color:#dbe3f2}
 #askBox form{display:grid;gap:10px;margin:0}
 #askBox .btn,#sentBox .btn{width:100%;justify-content:center;margin-top:8px}
+.svc-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:2px}
+.svc-pick button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;font:500 .8rem/1.3 var(--sans);letter-spacing:.01em;text-align:center;border:1px solid var(--line);border-radius:2px;background:#fdfcf9;color:var(--text);cursor:pointer;transition:border-color .25s,background .25s,color .25s,transform .25s var(--ease),box-shadow .25s}
+.svc-pick button:hover{border-color:var(--gold);background:#fff;color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 14px rgba(11,21,38,.08)}
+.svc-pick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 8px 18px rgba(169,135,74,.28)}
+.svc-pick button[aria-pressed="true"]:hover{background:#8f6f38;border-color:#8f6f38;color:#fff}
+body.dark .svc-pick button{background:#0d1a33;border-color:var(--line-dark);color:var(--muted-d)}
+body.dark .svc-pick button:hover{border-color:var(--gold);background:#0f1f3c;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+body.dark .svc-pick button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+body.dark .svc-pick button[aria-pressed="true"]:hover{background:#8f6f38;border-color:#8f6f38}
+@media(max-width:520px){.svc-pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body class="dark">
@@ -471,7 +472,8 @@ body.dark #sentBox,body.dark #askBox{background:#0a1428;color:#dbe3f2}
     <form id="quoteForm" class="reveal" novalidate>
       <h3>Request a quotation</h3>
       <p class="fp">Fill in your trip details and we will get back to you.</p>
-      <div class="tabs" id="formTabs" role="group" aria-label="Inquiry type"></div>
+      <label id="svcLabel">Services</label>
+      <div class="svc-pick" id="svcPick" role="group" aria-labelledby="svcLabel"></div>
       <div class="row2">
         <div>
           <label for="f-name">Your name *</label>
@@ -497,7 +499,7 @@ body.dark #sentBox,body.dark #askBox{background:#0a1428;color:#dbe3f2}
         <div><label for="f-budget">Budget per person</label>
           <select id="f-budget"><option>Flexible — best rate</option><option>Under ₱10,000</option><option>₱10,000 – ₱20,000</option><option>₱20,000 – ₱40,000</option><option>₱40,000+</option></select></div>
       </div>
-      <label for="f-notes">Anything else? <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label>
+      <label for="f-notes">Anything else?</label>
       <textarea id="f-notes" rows="3" placeholder="Preferred hotel, flights, special requests…"></textarea>
       <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Your name and one way to reach you are required. Your details are used only to prepare your quotation.</p>
       <button class="btn btn-gold" id="submitBtn" type="submit">Send My Request</button>
@@ -614,17 +616,22 @@ SERVICES.forEach(([name,sub,tab],i)=>{
   const r=document.createElement('div');r.className='svc-row reveal';r.style.transitionDelay=(i%3*70)+'ms';
   r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label','Inquire about '+name);
   r.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><span class="svc-ic">${SVC_ICONS[name]||''}</span><div><h3>${name}</h3><p>${sub}</p></div><span class="go">Inquire <i aria-hidden="true">→</i></span>`;
-  const go=()=>{document.querySelectorAll('.svc-row').forEach(x=>x.classList.remove('active'));r.classList.add('active');selectTab(tab);service=name;hideReady();document.getElementById('quote').scrollIntoView({behavior:reduced?'auto':'smooth'});toast(name+' selected — tell us your dates below.');};
+  const go=()=>{document.querySelectorAll('.svc-row').forEach(x=>x.classList.remove('active'));r.classList.add('active');service=name;syncService();hideReady();document.getElementById('quote').scrollIntoView({behavior:reduced?'auto':'smooth'});toast(name+' selected — tell us your dates below.');};
   r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
   svcIndex.appendChild(r);
 });
 
-/* ============ FORM TABS ============ */
-const TABS=['Holiday','Flight','Hotel','Tour','Visa'];const tabsEl=document.getElementById('formTabs');
-TABS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=t;b.dataset.tab=t;b.onclick=()=>{service='';selectTab(t);};tabsEl.appendChild(b);});
 let service='';
-function selectTab(t){tabsEl.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t);});}
-selectTab('Holiday');
+
+/* service buttons inside the form */
+const pickEl=document.getElementById('svcPick');
+SERVICES.forEach(([name])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=name;
+  b.onclick=()=>{const off=service===name;service=off?'':name;syncService();hideReady();};
+  pickEl.appendChild(b);
+});
+function syncService(){pickEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===service));}
+syncService();
 
 /* ============ TOAST ============ */
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
@@ -635,8 +642,13 @@ function hideReady(){ready.hidden=true;}
 function flag(id,bad){$('f-'+id).setAttribute('aria-invalid',bad);$('e-'+id).style.display=bad?'block':'none';}
 const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());$('f-date').min=today.toISOString().slice(0,10);
 form.addEventListener('input',e=>{if(e.target.id!=='msgText')hideReady();});
-tabsEl.addEventListener('click',hideReady);
-const SHEET_URL='https://script.google.com/macros/s/AKfycbxr7TZ5b084OMuZoQjRO0Kc3fHNuw5TjrWGIeSUWOXwHVyEfa02dcAa4Lcso7kSjFg/exec';
+/* tried in this order until one confirms the row was saved */
+const SHEET_URLS=[
+ 'https://script.google.com/macros/s/AKfycbyDJHs-V0cqX1PU85qRaFADDUMZrN8P_LyxLnP_SQG-aHj2bR6tqY9212EwLlFWY8tP/exec',
+ 'https://script.google.com/macros/s/AKfycbzDlqRWbpxDaHjxExmouWot1oYAkfoQLf98owRzydqY2NNkPV3OA17qcRiUGdVqSQr6/exec',
+ 'https://script.google.com/macros/s/AKfycbxr7TZ5b084OMuZoQjRO0Kc3fHNuw5TjrWGIeSUWOXwHVyEfa02dcAa4Lcso7kSjFg/exec',
+ 'https://script.google.com/macros/s/AKfycbyO2vLLJRYDiWCaPn9bGIOyPepo5YLpgI6NMdiSkobBD6EcPlbf8rXx9esnb8zvRVVh/exec',
+];
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let reqId=newId(),sending=false;
 function showResult(ok){$('sentOk').hidden=!ok;$('sentFail').hidden=ok;ready.hidden=false;ready.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});}
@@ -650,29 +662,35 @@ form.addEventListener('submit',async e=>{
   if(dateBad){$('f-date').reportValidity();}
   if(badName||noContact||badEmail){$(badName?'f-name':noContact?'f-phone':'f-email').focus();return;}
   if(dateBad)return;
-  const type=document.querySelector('.tab.on').dataset.tab;
-  const msg=[['Inquiry',type],['Service',service],['Name',name],['Phone / Messenger',phone],['Email',email],['Destination',v('dest')],['Travel date',v('date')],['Travellers',v('pax')],['Budget per person',v('budget')],['Notes',v('notes')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
+  const msg=[['Services',service],['Name',name],['Phone / Messenger',phone],['Email',email],['Destination',v('dest')],['Travel date',v('date')],['Travellers',v('pax')],['Budget per person',v('budget')],['Notes',v('notes')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
   $('msgText').value=msg;
-  $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?subject='+encodeURIComponent('Quotation request: '+type+' - '+name)+'&body='+encodeURIComponent(msg);
+  $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?subject='+encodeURIComponent('Quotation request: '+(service?service+' - ':'')+name)+'&body='+encodeURIComponent(msg);
   $('sendSms').href='sms:+639624514326?body='+encodeURIComponent(msg);
   $('copyMsg').textContent='Copy message';
   const box=$('askBox');$('askSummary').textContent=msg;box.returnValue='';box.showModal();
   await new Promise(done=>box.addEventListener('close',done,{once:true}));
   if(box.returnValue!=='yes')return;
-  const data=new URLSearchParams({id:reqId,type,service,name,phone,email,dest:v('dest'),date:v('date'),pax:v('pax'),budget:v('budget'),notes:v('notes')});
+  const data=new URLSearchParams({id:reqId,type:service||'',service,name,phone,email,dest:v('dest'),date:v('date'),pax:v('pax'),budget:v('budget'),notes:v('notes')});
   const btn=$('submitBtn');
   sending=true;btn.disabled=true;btn.classList.add('loading');btn.textContent='Sending…';
-  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
   let ok=false,why='';
-  try{
-    const res=await fetch(SHEET_URL,{method:'POST',body:data,redirect:'follow',signal:stop.signal});
-    const text=await res.text();
-    try{const r=JSON.parse(text);ok=r.ok===true;if(!ok)why='Sheet script error: '+(r.error||'request refused');}
-    catch(_){why=text.includes('doPost')?'The script has no doPost. Deploy a new version.':'The script sent an unexpected reply (status '+res.status+'). Check the deployment.';}
-  }catch(err){why=err.name==='AbortError'?'The script took too long to reply.':'The browser could not reach the script. Set "Who has access" to "Anyone".';}
+  for(const url of SHEET_URLS){
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),25000);
+    let reason='';
+    try{
+      const res=await fetch(url,{method:'POST',body:data,signal:stop.signal});
+      const r=JSON.parse(await res.text());
+      ok=r.ok===true;
+      if(!ok)reason='Sheet script error: '+(r.error||'request refused');
+    }catch(err){reason=err.name==='AbortError'?'The script took too long to reply.':'No readable reply from the script. Check its deployment, access and permissions.';}
+    clearTimeout(timer);
+    if(ok)break;
+    why=why||reason;
+  }
+  if(ok)why='';
   if(why){console.error(why);$('sentWhy').textContent='Details: '+why;}
-  clearTimeout(timer);sending=false;btn.disabled=false;btn.classList.remove('loading');btn.textContent='Send My Request';
-  if(ok){form.reset();service='';selectTab('Holiday');reqId=newId();}
+  sending=false;btn.disabled=false;btn.classList.remove('loading');btn.textContent='Send My Request';
+  if(ok){form.reset();service='';syncService();reqId=newId();}
   showResult(ok);
   if(ok){$('sentSummary').textContent=msg+'\nReference: '+data.get('id').toUpperCase();$('sentBox').showModal();}
 });
