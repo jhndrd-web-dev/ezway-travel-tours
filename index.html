@@ -678,7 +678,7 @@ form.addEventListener('submit',async e=>{
   if(dateBad)return;
   const msg=[['Services',service],['Name',name],['Phone / Messenger',phone],['Email',email],['Destination',v('dest')],['Travel date',v('date')],['Travellers',v('pax')],['Budget per person',v('budget')],['Notes',v('notes')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
   $('msgText').value=msg;
-  $('sendMail').href='mailto:jnselect.ph@gmail.com?cc=ezway.onlinebooking@gmail.com,johneduardmiro1@gmail.com&subject='+encodeURIComponent('Quotation request: '+(service?service+' - ':'')+name)+'&body='+encodeURIComponent(msg);
+  $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?cc=johneduardmiro1@gmail.com&subject='+encodeURIComponent('Quotation request: '+(service?service+' - ':'')+name)+'&body='+encodeURIComponent(msg);
   $('sendSms').href='sms:+639624514326?body='+encodeURIComponent(msg);
   $('copyMsg').textContent='Copy message';
   const box=$('askBox');$('askSummary').textContent=msg;box.returnValue='';box.showModal();
@@ -687,31 +687,14 @@ form.addEventListener('submit',async e=>{
   const data=new URLSearchParams({id:reqId,type:service||'',service,name,phone,email,dest:v('dest'),date:v('date'),pax:v('pax'),budget:v('budget'),notes:v('notes')});
   const btn=$('submitBtn');
   sending=true;btn.disabled=true;btn.classList.add('loading');btn.textContent='Sending…';
-  let ok=false,why='';
-  for(const url of SHEET_URLS){
-    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),25000);
-    let reason='';
-    try{
-      const res=await fetch(url,{method:'POST',body:data,signal:stop.signal});
-      const r=JSON.parse(await res.text());
-      ok=r.ok===true;
-      if(!ok)reason='Sheet script error: '+(r.error||'request refused');
-    }catch(err){reason=err.name==='AbortError'?'The script took too long to reply.':'No readable reply from the script. Check its deployment, access and permissions.';}
-    clearTimeout(timer);
-    if(ok)break;
-    why=why||reason;
-  }
-  /* email notification to jnselect.ph@gmail.com (cc: ezway.onlinebooking@gmail.com, johneduardmiro1@gmail.com) */
-  let mailed=false;
-  try{
-    const mail={_subject:'New quotation request'+(service?' — '+service:'')+' — '+name,_template:'table',_captcha:'false',_cc:'ezway.onlinebooking@gmail.com,johneduardmiro1@gmail.com',_replyto:email||'',Services:service,Name:name,'Phone / Messenger':phone,Email:email,Destination:v('dest'),'Travel date':v('date'),Travellers:v('pax'),'Budget per person':v('budget'),Notes:v('notes'),Reference:reqId.toUpperCase()};
-    const mr=await fetch('https://formsubmit.co/ajax/jnselect.ph@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)});
-    const mj=await mr.json();
-    mailed=mj.success===true||mj.success==='true';
-    if(!mailed)console.error('Email service:',mj.message||mj);
-  }catch(err){console.error('Email service failed:',err);}
-  const sent=ok||mailed;
-  if(sent)why='';
+  let sent=false,why='';
+  const mail={_subject:'New quotation request'+(service?' — '+service:'')+' — '+name,_template:'table',_captcha:'false',_cc:'johneduardmiro1@gmail.com',_replyto:email||'',Services:service,Name:name,'Phone / Messenger':phone,Email:email,Destination:v('dest'),'Travel date':v('date'),Travellers:v('pax'),'Budget per person':v('budget'),Notes:v('notes'),Reference:reqId.toUpperCase()};
+  const mailTask=fetch('https://formsubmit.co/ajax/ezway.onlinebooking@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)})
+    .then(r=>r.json()).then(j=>{if(j.success===true||j.success==='true')return true;why=j.message||'FormSubmit did not confirm delivery.';return false;}).catch(()=>{why='Could not send your request. Please try again.';return false;});
+  const sheetTask=(async()=>{for(const url of SHEET_URLS){try{const r=await (await fetch(url,{method:'POST',body:data})).json();if(r.ok===true)return true;}catch(_){}}return false;})();
+  const [mailed,saved]=await Promise.all([mailTask,sheetTask]);
+  sent=mailed||saved;
+  if(!sent){console.error(why);$('sentWhy').textContent='Details: '+(why||'Unknown error');}
   if(!sent){why=why||'Could not send your request. Please try again.';console.error(why);$('sentWhy').textContent='Details: '+why;}
   sending=false;btn.disabled=false;btn.classList.remove('loading');btn.textContent='Send My Request';
   if(sent){form.reset();service='';syncService();reqId=newId();}
