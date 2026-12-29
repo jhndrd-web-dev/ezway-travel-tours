@@ -8,9 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="EZWAY Travel &amp; Tours — Skip the Hassle. Enjoy the Travel.">
 <meta property="og:description" content="Flights, hotels, tours and holiday packages at the best rates, with personal help from planning to boarding.">
-<meta property="og:image" content="hero-hd/vn-golden-bridge.webp">
+<meta property="og:image" content="https://jhndrd-web-dev.github.io/ezway-travel-tours/hero-hd/vn-golden-bridge.webp">
+<meta property="og:url" content="https://jhndrd-web-dev.github.io/ezway-travel-tours/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jhndrd-web-dev.github.io/ezway-travel-tours/">
 <link rel="icon" href="logo.png">
-<link rel="preload" as="image" href="hero-hd/vn-golden-bridge.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hero-hd/vn-golden-bridge.webp" imagesrcset="hero-hd/vn-golden-bridge-900.webp 900w, hero-hd/vn-golden-bridge.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,7 +48,7 @@ section{padding:110px 0}
 
 /* focus + editorial refinements */
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-section{scroll-margin-top:84px}
+section,#contact{scroll-margin-top:84px}
 .sec-num{font-family:var(--serif);font-style:italic;color:var(--gold);margin-right:14px;font-size:1.05em}
 .hero-caption{position:absolute;right:34px;bottom:64px;z-index:3;text-align:right;max-width:280px}
 .hero-caption .cap-k{font-size:.64rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#d8bc82}
@@ -328,6 +331,34 @@ body.dark .btn-gold:hover{background:#8f6f38}
   .head-actions .btn{padding:10px 10px;font-size:.62rem}
   .chip{font-size:.64rem;padding:11px 6px}
 }
+/* polish */
+.svc-row .go i{font-style:normal}
+#noResult{padding:72px 28px}
+#noResult svg{margin:0 auto;color:var(--gold)}
+#noResult h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;margin:20px auto 12px;max-width:520px}
+#noResult p{max-width:500px;margin:0 auto 30px}
+.nr-actions,.send-row{display:flex;gap:12px;flex-wrap:wrap}
+.nr-actions{justify-content:center}
+[hidden]{display:none!important}
+.success{display:block}
+.send-row{margin:12px 0}
+.send-row>*{flex:1 1 130px;text-align:center;padding:12px;border:1px solid currentColor;border-radius:2px;font:600 .8rem var(--sans);background:transparent;color:inherit;cursor:pointer}
+.success textarea{font-size:.85rem}
+input,select,textarea,.search{font-size:16px}
+input[aria-invalid="true"]{border-color:#c4524f!important}
+body.dark .err-msg{color:#ff9d99}
+@media(max-width:640px){
+  .svc-row .go{display:block;opacity:1;transform:none;font-size:0}
+  .svc-row .go i{font-size:1.1rem}
+  .svc-row{grid-template-columns:44px 1fr auto}
+  footer{padding-bottom:76px}
+}
+body.dark .success b{color:#e4f5e9}
+@media(min-width:1021px){
+  .svc-index{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .svc-row{grid-template-columns:30px 44px 1fr auto;gap:18px}
+}
+section[tabindex="-1"]:focus,div[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body class="dark">
@@ -407,20 +438,20 @@ body.dark .btn-gold:hover{background:#8f6f38}
     <div class="reveal">
       <p class="eyebrow"><span class="sec-num">02</span> About EZWAY</p>
       <h2>Your trip deserves<br><em>personal attention.</em></h2>
-      <p>At EZWAY Travel &amp; Tours, we believe good travel planning starts with someone who actually listens. From finding the right flights and accommodations to arranging tours and travel requirements, we personally assist our clients throughout the booking process. No unnecessary complications — just reliable assistance and clear arrangements, every step of the way.</p>
-      <p>Every booking is handled personally. You deal with one agent who knows your itinerary, confirms your tickets and vouchers in writing, and stays reachable before, during, and after your trip.</p>
+      <p>At EZWAY Travel &amp; Tours, we believe every trip deserves thoughtful planning and personal attention. From flight bookings and hotel accommodations to tour arrangements and travel assistance, we help make your plans easier to organize.</p>
+      <p>We value clear communication and reliable help, from your first inquiry through to your journey.</p>
       <figure style="margin-top:30px">
-        <img src="hero-hd/vn-hoian.webp" alt="Lanterns over a street in Hoi An old town, Vietnam" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)">
-        <figcaption style="font-size:.8rem;color:var(--muted);margin-top:10px;font-style:italic;font-family:var(--serif)">Hoi An old town — one of the destinations our travelers ask about most.</figcaption>
+        <img src="hero-hd/vn-hoian-900.webp" alt="Lanterns over a street in Hoi An old town, Vietnam" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)">
+        <figcaption style="font-size:.8rem;color:var(--muted);margin-top:10px;font-style:italic;font-family:var(--serif)">Hoi An old town — featured in several of our Vietnam tours.</figcaption>
       </figure>
       <blockquote style="border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:26px 0;font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--ink)">“Skip the hassle. Enjoy the travel.”</blockquote>
-      <a class="link-arrow" href="#quote">Message us today — let us help book your next adventure</a>
+      <a class="link-arrow" href="#quote">Tell us about your trip</a>
     </div>
     <div class="principles reveal">
-      <div class="principle"><span class="n">i.</span><div><h3>Easy online booking</h3><p>Book conveniently, without the stress of complicated booking processes.</p></div></div>
-      <div class="principle"><span class="n">ii.</span><div><h3>Convenient travel services</h3><p>Booking assistance wherever you are, whenever you need it.</p></div></div>
-      <div class="principle"><span class="n">iii.</span><div><h3>Time saved, effort spared</h3><p>Spend less time worrying about bookings and more time planning your next adventure.</p></div></div>
-      <div class="principle"><span class="n">iv.</span><div><h3>Customer-focused service</h3><p>We value every client and aim for a smooth, friendly, helpful booking experience.</p></div></div>
+      <div class="principle"><span class="n">i.</span><div><h3>Start with your plans</h3><p>Share your destination, dates and budget. A rough idea is enough to begin.</p></div></div>
+      <div class="principle"><span class="n">ii.</span><div><h3>A quotation before you pay</h3><p>Review your options and the price first, then decide.</p></div></div>
+      <div class="principle"><span class="n">iii.</span><div><h3>Documents you can keep</h3><p>Receive official e-tickets and hotel vouchers for your bookings.</p></div></div>
+      <div class="principle"><span class="n">iv.</span><div><h3>A person to contact</h3><p>Reach your travel agent by phone or email with questions about your arrangements.</p></div></div>
     </div>
   </div>
 </section>
@@ -436,7 +467,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
       <p class="lead">Prices are per person and may change with dates and availability. Select a promo to ask about your dates.</p>
     </div>
     <div class="reveal">
-      <div class="filters" id="filters" role="tablist" aria-label="Promo categories"></div>
+      <div class="filters" id="filters" role="group" aria-label="Promo categories"></div>
       <div class="search-row">
         <input class="search" id="search" type="search" placeholder="Search a destination — e.g. Vietnam, Singapore" aria-label="Search promos by destination">
         <span class="count-note" id="countNote"></span>
@@ -445,12 +476,12 @@ body.dark .btn-gold:hover{background:#8f6f38}
     <div id="featuredWrap"></div>
     <div class="promo-grid" id="promoGrid"></div>
     <div id="noResult">
-      <p class="eyebrow" style="justify-content:center">No matches</p>
-      <h3 style="font-size:1.6rem;margin:14px 0 10px">Nothing here — <em style="color:var(--gold)">yet.</em></h3>
-      <p style="max-width:480px;margin:0 auto 26px">No current promos match that search. Tell us where you'd like to go instead, and we'll check live rates for your dates.</p>
-      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-        <a class="btn btn-gold" href="#quote">Request a Quotation</a>
-        <button type="button" id="clearSearch" class="btn">Clear Search</button>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      <h3>Something special for your next journey.</h3>
+      <p>Don’t see a promotion that matches your plans? Let us help you arrange a trip based on your preferred destination, travel dates, and budget.</p>
+      <div class="nr-actions">
+        <a class="btn btn-gold" id="customQuote" href="#quote">Request a Custom Quote</a>
+        <button type="button" id="clearSearch" class="btn">Show all promos</button>
       </div>
     </div>
   </div>
@@ -478,26 +509,30 @@ body.dark .btn-gold:hover{background:#8f6f38}
       <h2 style="font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;margin:18px 0 18px">Let's make your<br><em style="font-style:italic;color:var(--gold);font-weight:400">next trip happen.</em></h2>
       <p class="lead">Your next destination is just a booking away. Send an inquiry and we will reply with options and the best available rate — no obligation. Prefer to talk? Reach Nieva, your travel agent:</p>
       <div class="contact-list">
-        <a href="tel:09624514326"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.2 12.81 19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Call or text</small><b>0962 451 4326</b></span><span class="c-act">Call</span></a>
+        <a href="tel:+639624514326"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.2 12.81 19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Call or text</small><b>0962 451 4326</b></span><span class="c-act">Call</span></a>
         <a href="mailto:ezway.onlinebooking@gmail.com"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b style="font-size:1.05rem;word-break:break-word">ezway.onlinebooking@gmail.com</b></span><span class="c-act">Write</span></a>
         <a href="https://www.google.com/maps/search/F.+Ortigas,+San+Jose+Sitio+IV,+Mandaluyong+City,+Philippines" target="_blank" rel="noopener"><span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Office</small><b style="font-size:1rem">F. Ortigas, San Jose Sitio IV, Mandaluyong City</b></span><span class="c-act">Map</span></a>
       </div>
     </div>
     <form id="quoteForm" class="reveal" novalidate>
       <h3>Request a quotation</h3>
-      <p class="fp">EZWAY Travel &amp; Tours will contact you by phone or message.</p>
-      <div class="tabs" id="formTabs" role="tablist" aria-label="Inquiry type"></div>
+      <p class="fp">Fill in your trip details, then send them to us by email or text.</p>
+      <div class="tabs" id="formTabs" role="group" aria-label="Inquiry type"></div>
       <div class="row2">
         <div>
           <label for="f-name">Your name *</label>
-          <input required id="f-name" placeholder="Juan Dela Cruz" autocomplete="name">
+          <input required id="f-name" placeholder="Juan Dela Cruz" autocomplete="name" aria-describedby="e-name">
           <p class="err-msg" id="e-name">Please enter your name so we know who to address.</p>
         </div>
         <div>
-          <label for="f-phone">Phone / Messenger</label>
-          <input id="f-phone" placeholder="09xx xxx xxxx or Facebook name" autocomplete="tel">
+          <label for="f-phone">Phone / Messenger *</label>
+          <input id="f-phone" placeholder="09xx or Facebook name" autocomplete="tel" aria-describedby="e-phone">
+          <p class="err-msg" id="e-phone">Add a phone number, Messenger name or email so we can reply.</p>
         </div>
       </div>
+      <label for="f-email">Email</label>
+      <input type="email" id="f-email" placeholder="you@example.com" autocomplete="email" aria-describedby="e-email">
+      <p class="err-msg" id="e-email">Check the email address, for example name@example.com.</p>
       <div class="row2">
         <div><label for="f-dest">Destination</label><input id="f-dest" placeholder="e.g. Da Nang, Vietnam"></div>
         <div><label for="f-date">Travel date</label><input type="date" id="f-date"></div>
@@ -510,9 +545,16 @@ body.dark .btn-gold:hover{background:#8f6f38}
       </div>
       <label for="f-notes">Anything else? <span style="font-weight:400;letter-spacing:0;text-transform:none">(optional)</span></label>
       <textarea id="f-notes" rows="3" placeholder="Preferred hotel, flights, special requests…"></textarea>
-      <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Required field. Your details are used only to prepare your quotation.</p>
-      <button class="btn btn-gold" id="submitBtn" type="submit">Send My Request</button>
-      <div class="success" id="success" role="status" aria-live="polite"></div>
+      <p style="font-size:.76rem;color:var(--muted);margin-top:14px">* Your name and one way to reach you are required. Nothing is sent until you send the message from your own email or text app.</p>
+      <button class="btn btn-gold" id="submitBtn" type="submit">Prepare My Request</button>
+      <div class="success" id="success" role="status" aria-live="polite" hidden>
+        <b>Your request is ready, but not sent yet.</b>
+        <p>Choose how to send it:</p>
+        <div class="send-row">
+          <a id="sendMail">Email</a><a id="sendSms">Text message</a><button type="button" id="copyMsg">Copy message</button>
+        </div>
+        <textarea id="msgText" rows="7" readonly aria-label="Your prepared request"></textarea>
+      </div>
     </form>
   </div>
 </section>
@@ -530,7 +572,7 @@ body.dark .btn-gold:hover{background:#8f6f38}
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
-        <a href="tel:09624514326">0962 451 4326</a>
+        <a href="tel:+639624514326">0962 451 4326</a>
         <a href="mailto:ezway.onlinebooking@gmail.com">ezway.onlinebooking@gmail.com</a>
         <a href="https://www.google.com/maps/search/F.+Ortigas,+San+Jose+Sitio+IV,+Mandaluyong+City,+Philippines" target="_blank" rel="noopener">F. Ortigas, Mandaluyong City</a>
       </div>
@@ -548,15 +590,15 @@ body.dark .btn-gold:hover{background:#8f6f38}
   </div>
 </footer>
 
-<a class="float-call" href="tel:09624514326" aria-label="Call EZWAY Travel and Tours"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+<a class="float-call" href="tel:+639624514326" aria-label="Call EZWAY Travel and Tours"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ============ DATA (source: skybright.online/ezway-travel-tours) ============ */
 const B='https://skybright.online/assets/images/';
 const SERVICES=[
- ["Flights","Domestic & international fares, all airlines","Flight"],
- ["Hotels","Hand-checked stays for every budget","Hotel"],
+ ["Flights","Domestic & international flight bookings","Flight"],
+ ["Hotels","Accommodation to suit your budget","Hotel"],
  ["Holiday packages","Complete trips — flights, stays & tours","Holiday"],
  ["Tours & tickets","Guided tours and attraction tickets","Tour"],
  ["Visa assistance","Tourist visa processing, explained clearly","Visa"],
@@ -599,13 +641,15 @@ const HERO_IMGS=["hero-hd/vn-golden-bridge.webp","hero-hd/vn-fansipan.webp","her
 /* ============ HERO SLIDESHOW ============ */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroBox=document.querySelector('.hero-bg');let hi=0,heroTimer;
-HERO_IMGS.forEach((src,i)=>{const d=document.createElement('div');d.className='hero-slide'+(i===0?' on':'');d.style.backgroundImage=`url("${src}")`;heroBox.appendChild(d);});
+const small=Math.max(innerWidth,innerHeight)<=900;
+function paint(el,i){if(!el.style.backgroundImage)el.style.backgroundImage=`url("${small?HERO_IMGS[i].replace('.webp','-900.webp'):HERO_IMGS[i]}")`;}
+HERO_IMGS.forEach((src,i)=>{const d=document.createElement('div');d.className='hero-slide'+(i===0?' on':'');if(i===0)paint(d,i);heroBox.appendChild(d);});
 let slides=heroBox.querySelectorAll('.hero-slide');
 const dotsBox=document.getElementById('heroDots');
 slides.forEach((_,i)=>{const s=document.createElement('span');if(i===0)s.className='on';s.onclick=()=>{showSlide(i);restartHero();};dotsBox.appendChild(s);});
 const dots=dotsBox.querySelectorAll('span');
 const CAPTIONS=[["Golden Bridge","Ba Na Hills · Da Nang, Vietnam"],["Fansipan","Sa Pa, Vietnam"],["Ha Long Bay","Quang Ninh, Vietnam"],["Hoi An","Old Town · Quang Nam, Vietnam"],["Trang An","Ninh Binh, Vietnam"],["Mekong Delta","Southern Vietnam"],["Hue Citadel","Hue, Vietnam"],["Phu Quoc","Island, Southern Vietnam"],["Zhangjiajie","Hunan, China"]];
-function showSlide(n){slides[hi].classList.remove('on');dots[hi].classList.remove('on');hi=n;slides[hi].classList.add('on');dots[hi].classList.add('on');document.getElementById('capName').textContent=CAPTIONS[hi][0];document.getElementById('capSub').textContent=CAPTIONS[hi][1];}
+function showSlide(n){paint(slides[n],n);slides[hi].classList.remove('on');dots[hi].classList.remove('on');hi=n;slides[hi].classList.add('on');dots[hi].classList.add('on');document.getElementById('capName').textContent=CAPTIONS[hi][0];document.getElementById('capSub').textContent=CAPTIONS[hi][1];}
 function restartHero(){clearInterval(heroTimer);if(!reduced)heroTimer=setInterval(()=>showSlide((hi+1)%slides.length),6000);}
 restartHero();
 
@@ -628,8 +672,8 @@ const svcIndex=document.getElementById('svcIndex');
 SERVICES.forEach(([name,sub,tab],i)=>{
   const r=document.createElement('div');r.className='svc-row reveal';r.style.transitionDelay=(i%3*70)+'ms';
   r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label','Inquire about '+name);
-  r.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><span class="svc-ic">${SVC_ICONS[name]||''}</span><div><h3>${name}</h3><p>${sub}</p></div><span class="go">Inquire →</span>`;
-  const go=()=>{document.querySelectorAll('.svc-row').forEach(x=>x.classList.remove('active'));r.classList.add('active');selectTab(tab);document.getElementById('quote').scrollIntoView({behavior:reduced?'auto':'smooth'});toast(name+' selected — tell us your dates below.');};
+  r.innerHTML=`<span class="idx">${String(i+1).padStart(2,'0')}</span><span class="svc-ic">${SVC_ICONS[name]||''}</span><div><h3>${name}</h3><p>${sub}</p></div><span class="go">Inquire <i aria-hidden="true">→</i></span>`;
+  const go=()=>{document.querySelectorAll('.svc-row').forEach(x=>x.classList.remove('active'));r.classList.add('active');selectTab(tab);service=name;hideReady();document.getElementById('quote').scrollIntoView({behavior:reduced?'auto':'smooth'});toast(name+' selected — tell us your dates below.');};
   r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
   svcIndex.appendChild(r);
 });
@@ -638,8 +682,8 @@ SERVICES.forEach(([name,sub,tab],i)=>{
 const CATS={0:'All Promos',1:'Tour Packages',2:'Tickets',3:'Visas'};let cat=0;
 const grid=document.getElementById('promoGrid'),filtersEl=document.getElementById('filters');
 Object.entries(CATS).forEach(([k,v])=>{
-  const b=document.createElement('button');b.className='chip'+(k==='0'?' on':'');b.textContent=v;b.setAttribute('role','tab');
-  b.onclick=()=>{cat=+k;filtersEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');render();};
+  const b=document.createElement('button');b.className='chip'+(k==='0'?' on':'');b.textContent=v;b.type='button';b.setAttribute('aria-pressed',k==='0');
+  b.onclick=()=>{cat=+k;filtersEl.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');filtersEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();};
   filtersEl.appendChild(b);
 });
 function render(){
@@ -650,7 +694,7 @@ function render(){
     if(q&&!(p[0]+' '+p[2]).toLowerCase().includes(q))return;
     shown++;
     const c=document.createElement('article');c.className='card';c.setAttribute('tabindex','0');
-    c.innerHTML=`<div class="card-img"><img loading="lazy" decoding="async" src="${p[6]}" alt="${p[0]}">${idx<3?'<span class="badge">Featured</span>':''}<span class="days">${p[1]}</span></div>
+    c.innerHTML=`<div class="card-img"><img loading="lazy" decoding="async" src="${p[6].replace('.webp','-900.webp')}" alt="${p[0]}">${idx<3?'<span class="badge">Featured</span>':''}<span class="days">${p[1]}</span></div>
       <div class="card-body"><h3>${p[0]}</h3><p class="route">${p[2]}</p>
       <div class="price-row"><div class="price"><small>From</small><b>₱${p[3].toLocaleString()}</b><small class="per">per person${p[4]>1?', min. '+p[4]+' travellers':''}</small></div>
       <button class="ask" type="button">Ask now</button></div></div>`;
@@ -658,17 +702,21 @@ function render(){
     c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'){go();}};
     grid.appendChild(c);
   });
-  document.getElementById('noResult').style.display=shown?'none':'block';
-  document.getElementById('featuredWrap').style.display=(cat===0&&!q)?'block':'none';
-  document.getElementById('countNote').textContent=shown+(cat===0&&!q?1:0)+' of '+PROMOS.length+' offers';
+  const featured=cat===0&&!q&&PROMOS.length>0;
+  document.getElementById('noResult').style.display=shown||featured?'none':'block';
+  document.getElementById('clearSearch').hidden=!PROMOS.length;
+  document.getElementById('featuredWrap').style.display=featured?'block':'none';
+  document.getElementById('countNote').textContent=shown+(featured?1:0)+' of '+PROMOS.length+' offers';
 }
 document.getElementById('search').addEventListener('input',render);render();
-document.getElementById('clearSearch').onclick=()=>{document.getElementById('search').value='';render();document.getElementById('search').focus();};
+document.getElementById('clearSearch').onclick=()=>{document.getElementById('search').value='';filtersEl.querySelector('.chip').click();};
+document.getElementById('customQuote').onclick=()=>{const q=document.getElementById('search').value.trim();if(q){document.getElementById('f-dest').value=q;hideReady();}};
 /* featured tour showcase (first featured promo) */
 (function(){
   const p=PROMOS[0],w=document.getElementById('featuredWrap');
+  if(!p)return;
   const el=document.createElement('article');el.className='featured reveal in';el.setAttribute('tabindex','0');
-  el.innerHTML=`<div class="f-img"><img loading="lazy" decoding="async" src="${p[6]}" alt="${p[0]}"></div>
+  el.innerHTML=`<div class="f-img"><img loading="lazy" decoding="async" src="${p[6].replace('.webp','-900.webp')}" alt="${p[0]}"></div>
     <div class="f-body"><p class="eyebrow">Featured tour · ${p[1]}</p><h3>${p[0]}</h3><p class="route">${p[2]}</p>
     <div class="price-row"><div class="price"><small>From</small><b>₱${p[3].toLocaleString()}</b><small class="per">per person, min. ${p[4]} travellers</small></div>
     <button class="ask" type="button">Ask now</button></div></div>`;
@@ -679,31 +727,40 @@ document.getElementById('clearSearch').onclick=()=>{document.getElementById('sea
 
 /* ============ FORM TABS ============ */
 const TABS=['Holiday','Flight','Hotel','Tour','Visa'];const tabsEl=document.getElementById('formTabs');
-TABS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=t;b.dataset.tab=t;b.onclick=()=>selectTab(t);tabsEl.appendChild(b);});
-function selectTab(t){tabsEl.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));}
+TABS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=t;b.dataset.tab=t;b.onclick=()=>{service='';selectTab(t);};tabsEl.appendChild(b);});
+let service='';
+function selectTab(t){tabsEl.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t);});}
 selectTab('Holiday');
 
 /* ============ TOAST ============ */
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
 
-/* ============ FORM SUBMIT + VALIDATION ============ */
-document.getElementById('quoteForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const nameEl=document.getElementById('f-name'),name=nameEl.value.trim();
-  const err=document.getElementById('e-name');
-  if(!name){nameEl.setAttribute('aria-invalid','true');err.style.display='block';nameEl.focus();return;}
-  nameEl.removeAttribute('aria-invalid');err.style.display='none';
-  const dest=document.getElementById('f-dest').value.trim()||'your trip';
+/* ============ FORM: validate, then hand off to the visitor's email or SMS app ============ */
+const form=document.getElementById('quoteForm'),ready=document.getElementById('success'),$=id=>document.getElementById(id);
+function hideReady(){ready.hidden=true;}
+function flag(id,bad){$('f-'+id).setAttribute('aria-invalid',bad);$('e-'+id).style.display=bad?'block':'none';}
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());$('f-date').min=today.toISOString().slice(0,10);
+form.addEventListener('input',e=>{if(e.target.id!=='msgText')hideReady();});
+tabsEl.addEventListener('click',hideReady);
+form.addEventListener('submit',e=>{
+  e.preventDefault();hideReady();
+  const v=id=>$('f-'+id).value.trim();
+  const name=v('name'),phone=v('phone'),email=v('email');
+  const badName=!name,badEmail=!!email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),noContact=!phone&&!email;
+  flag('name',badName);flag('phone',noContact);flag('email',badEmail);
+  const dateBad=!$('f-date').checkValidity();
+  if(dateBad){$('f-date').reportValidity();}
+  if(badName||noContact||badEmail){$(badName?'f-name':noContact?'f-phone':'f-email').focus();return;}
+  if(dateBad)return;
   const type=document.querySelector('.tab.on').dataset.tab;
-  const btn=document.getElementById('submitBtn');
-  btn.classList.add('loading');btn.disabled=true;btn.textContent='Sending…';
-  setTimeout(()=>{
-    btn.classList.remove('loading');btn.disabled=false;btn.textContent='Send My Request';
-    const s=document.getElementById('success');s.style.display='block';
-    s.innerHTML=`Thank you, <b>${name.split(' ')[0]}</b>. Your <b>${type}</b> inquiry for “${dest}” has been noted. Nieva will get back to you shortly with options and the best available rate. For urgent requests, call <a href="tel:09624514326" style="font-weight:700;text-decoration:underline">0962 451 4326</a>.`;
-    s.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
-  },700);
+  const msg=[['Inquiry',type],['Service',service],['Name',name],['Phone / Messenger',phone],['Email',email],['Destination',v('dest')],['Travel date',v('date')],['Travellers',v('pax')],['Budget per person',v('budget')],['Notes',v('notes')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
+  $('msgText').value=msg;
+  $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?subject='+encodeURIComponent('Quotation request: '+type+' - '+name)+'&body='+encodeURIComponent(msg);
+  $('sendSms').href='sms:+639624514326?body='+encodeURIComponent(msg);
+  $('copyMsg').textContent='Copy message';
+  ready.hidden=false;ready.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
 });
+$('copyMsg').onclick=()=>navigator.clipboard.writeText($('msgText').value).then(()=>$('copyMsg').textContent='Copied',()=>{$('msgText').select();$('copyMsg').textContent='Select and copy below';});
 
 /* ============ THEME (dark by default) ============ */
 const themeBtn=document.getElementById('themeBtn');
@@ -711,7 +768,8 @@ const SVG_SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
 const SVG_MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 function paintThemeBtn(){themeBtn.innerHTML=document.body.classList.contains('dark')?SVG_SUN:SVG_MOON;}
 function setTheme(dark){document.body.classList.toggle('dark',dark);paintThemeBtn();try{localStorage.setItem('ezway-theme',dark?'dark':'light');}catch(_){}}
-setTheme(localStorage.getItem('ezway-theme')!=='light');
+let saved;try{saved=localStorage.getItem('ezway-theme');}catch(_){}
+setTheme(saved!=='light');
 themeBtn.onclick=()=>setTheme(!document.body.classList.contains('dark'));
 
 /* ============ HEADER + REVEAL + PRELOADER ============ */
@@ -722,6 +780,20 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 function hidePre(){document.getElementById('preloader').classList.add('done');}
 addEventListener('load',()=>setTimeout(hidePre,500));
 setTimeout(hidePre,2600);
+
+/* ============ CLEAN URL: scroll to sections without adding "#..." ============ */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  if(!t)return;
+  e.preventDefault();
+  t.scrollIntoView({behavior:reduced?'auto':'smooth'});
+  if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+  t.focus({preventScroll:true});
+});
+if(location.hash){const t=document.getElementById(location.hash.slice(1));
+  if(t)addEventListener('load',()=>{t.scrollIntoView({behavior:'auto'});history.replaceState(null,'',location.pathname+location.search);});}
 </script>
 </body>
 </html>
