@@ -235,14 +235,28 @@ form .btn{width:100%;justify-content:center;margin-top:26px}
 
 /* ============ FOOTER ============ */
 footer{background:var(--ink);color:#8fa2c4;padding:64px 0 0}
-.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid var(--line-dark)}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1.25fr 1fr;grid-template-areas:"brand explore contact begin";gap:44px;align-items:start;padding-bottom:44px;border-bottom:1px solid var(--line-dark)}
+.foot-brand{grid-area:brand}
+.foot-explore{grid-area:explore}
+.foot-contact{grid-area:contact}
+.foot-begin{grid-area:begin}
 footer img.logo{height:64px;width:auto;background:#fff;border-radius:4px;padding:5px 9px}
 .foot-brand p{max-width:340px;font-size:.88rem;margin-top:18px}
-.foot-col h4{color:#fff;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px;font-family:var(--sans);font-weight:600}
-.foot-col a{display:block;font-size:.9rem;padding:5px 0;transition:color .3s}
-.foot-col a:hover{color:#e9d9b0}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:22px 0;font-size:.8rem}
+.foot-col h4{color:#fff;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px;font-family:var(--sans);font-weight:600}
+.foot-col h4:after{content:"";display:block;width:22px;height:1px;background:var(--gold);margin-top:10px}
+.foot-col a{display:block;font-size:.9rem;padding:6px 0;width:fit-content;overflow-wrap:anywhere;transition:color .3s,padding-left .3s}
+.foot-col a:hover{color:#e9d9b0;padding-left:4px}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:22px 0;font-size:.8rem;letter-spacing:.04em}
 .foot-bot a{color:#d8bc82}
+@media(max-width:900px){
+  .foot-top{grid-template-columns:repeat(3,1fr);grid-template-areas:"brand brand brand" "explore contact begin";gap:36px 32px}
+}
+@media(max-width:640px){
+  .foot-top{grid-template-columns:1fr 1fr;grid-template-areas:"brand brand" "explore begin" "contact contact";gap:30px 24px}
+  .foot-brand{justify-self:center;text-align:center}
+  .foot-brand img{margin:0 auto}
+  .foot-bot{flex-direction:column;align-items:center;text-align:center;gap:6px}
+}
 
 /* floating call */
 .float-call{position:fixed;right:22px;bottom:22px;z-index:70;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 14px 32px rgba(11,21,38,.35);transition:transform .3s}
@@ -525,17 +539,17 @@ body.dark .svc-pick button[aria-pressed="true"]:hover{background:#8f6f38;border-
       <div class="foot-brand">
         <img class="logo" src="logo-cream.png" alt="EZWAY Travel &amp; Tours logo">
       </div>
-      <div class="foot-col">
+      <div class="foot-col foot-explore">
         <h4>Explore</h4>
         <a href="#services">Services</a><a href="#about">About</a>
       </div>
-      <div class="foot-col">
+      <div class="foot-col foot-contact">
         <h4>Contact</h4>
         <a href="tel:+639624514326">0962 451 4326</a>
         <a href="mailto:ezway.onlinebooking@gmail.com">ezway.onlinebooking@gmail.com</a>
         <a href="https://www.google.com/maps/search/F.+Ortigas,+San+Jose+Sitio+IV,+Mandaluyong+City,+Philippines" target="_blank" rel="noopener">F. Ortigas, Mandaluyong City</a>
       </div>
-      <div class="foot-col">
+      <div class="foot-col foot-begin">
         <h4>Begin</h4>
         <a href="#quote">Request a quotation</a>
         <a href="https://skybright.online/verify/b1f7f682f015342b5b28" target="_blank" rel="noopener">Verify this agency</a>
