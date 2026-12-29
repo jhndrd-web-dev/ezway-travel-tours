@@ -678,7 +678,7 @@ form.addEventListener('submit',async e=>{
   if(dateBad)return;
   const msg=[['Services',service],['Name',name],['Phone / Messenger',phone],['Email',email],['Destination',v('dest')],['Travel date',v('date')],['Travellers',v('pax')],['Budget per person',v('budget')],['Notes',v('notes')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
   $('msgText').value=msg;
-  $('sendMail').href='mailto:ezway.onlinebooking@gmail.com?subject='+encodeURIComponent('Quotation request: '+(service?service+' - ':'')+name)+'&body='+encodeURIComponent(msg);
+  $('sendMail').href='mailto:jnselect.ph@gmail.com?cc=ezway.onlinebooking@gmail.com,johneduardmiro1@gmail.com&subject='+encodeURIComponent('Quotation request: '+(service?service+' - ':'')+name)+'&body='+encodeURIComponent(msg);
   $('sendSms').href='sms:+639624514326?body='+encodeURIComponent(msg);
   $('copyMsg').textContent='Copy message';
   const box=$('askBox');$('askSummary').textContent=msg;box.returnValue='';box.showModal();
@@ -701,12 +701,22 @@ form.addEventListener('submit',async e=>{
     if(ok)break;
     why=why||reason;
   }
-  if(ok)why='';
-  if(why){console.error(why);$('sentWhy').textContent='Details: '+why;}
+  /* email notification to jnselect.ph@gmail.com (cc: ezway.onlinebooking@gmail.com, johneduardmiro1@gmail.com) */
+  let mailed=false;
+  try{
+    const mail={_subject:'New quotation request'+(service?' — '+service:'')+' — '+name,_template:'table',_captcha:'false',_cc:'ezway.onlinebooking@gmail.com,johneduardmiro1@gmail.com',_replyto:email||'',Services:service,Name:name,'Phone / Messenger':phone,Email:email,Destination:v('dest'),'Travel date':v('date'),Travellers:v('pax'),'Budget per person':v('budget'),Notes:v('notes'),Reference:reqId.toUpperCase()};
+    const mr=await fetch('https://formsubmit.co/ajax/jnselect.ph@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail)});
+    const mj=await mr.json();
+    mailed=mj.success===true||mj.success==='true';
+    if(!mailed)console.error('Email service:',mj.message||mj);
+  }catch(err){console.error('Email service failed:',err);}
+  const sent=ok||mailed;
+  if(sent)why='';
+  if(!sent){why=why||'Could not send your request. Please try again.';console.error(why);$('sentWhy').textContent='Details: '+why;}
   sending=false;btn.disabled=false;btn.classList.remove('loading');btn.textContent='Send My Request';
-  if(ok){form.reset();service='';syncService();reqId=newId();}
-  showResult(ok);
-  if(ok){$('sentSummary').textContent=msg+'\nReference: '+data.get('id').toUpperCase();$('sentBox').showModal();}
+  if(sent){form.reset();service='';syncService();reqId=newId();}
+  showResult(sent);
+  if(sent){$('sentSummary').textContent=msg+'\nReference: '+data.get('id').toUpperCase();$('sentBox').showModal();}
 });
 $('copyMsg').onclick=()=>navigator.clipboard.writeText($('msgText').value).then(()=>$('copyMsg').textContent='Copied',()=>{$('msgText').select();$('copyMsg').textContent='Select and copy below';});
 
